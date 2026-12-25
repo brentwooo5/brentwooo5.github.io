@@ -71,7 +71,7 @@
     -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
             mask-image: linear-gradient(to bottom, #000 72%, transparent);
   }
-  .fx-contact { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .fx-contact { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; border-radius: inherit; }
   @media print { .fx { display: none; } }
 
   /* nav */
@@ -85,14 +85,14 @@
   .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
   .logo { font: 500 15px var(--mono); color: var(--text); }
   .logo span { color: var(--accent); }
-  .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav ul { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
   .nav ul a { font: 13px var(--mono); color: var(--muted); transition: color .15s; }
   .nav ul a:hover { color: var(--text); }
   .nav ul a::before { content: "./"; color: var(--dim); }
   @media (max-width: 640px) { .nav ul { gap: 16px; } .nav ul li.hide-sm { display: none; } }
 
   /* hero */
-  .hero { padding: 112px 0 88px; }
+  .hero { position: relative; padding: 112px 0 88px; }
   .prompt { font: 14px var(--mono); color: var(--muted); margin-bottom: 28px; }
   .prompt .user { color: var(--green); }
   .prompt .path { color: var(--accent); }
@@ -114,7 +114,7 @@
   .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 640px; margin: 0 0 36px; }
   .lede strong { color: var(--text); font-weight: 500; }
   .status {
-    display: inline-flex; align-items: center; gap: 10px;
+    position: relative; display: inline-flex; align-items: center; gap: 10px;
     font: 13px var(--mono); color: var(--text);
     border: 1px solid var(--line-2); border-radius: 999px;
     padding: 6px 14px 6px 12px; margin-bottom: 32px;
@@ -125,7 +125,7 @@
   @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn {
-    display: inline-flex; align-items: center; gap: 8px;
+    position: relative; display: inline-flex; align-items: center; gap: 8px;
     font: 500 14px var(--mono);
     padding: 11px 18px; border-radius: 8px;
     border: 1px solid var(--line-2); color: var(--text); background: var(--panel);
@@ -139,8 +139,8 @@
 
   /* stats */
   .stats {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    position: relative; display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--line); border-radius: 12px;
     background: var(--bg-2);
   }
   .stat { padding: 24px; border-right: 1px solid var(--line); }
@@ -162,7 +162,7 @@
 
   /* experience */
   .job {
-    display: grid; grid-template-columns: 200px 1fr; gap: 32px;
+    position: relative; display: grid; grid-template-columns: 200px 1fr; gap: 32px;
     padding: 32px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
   }
   .job-meta { font: 13px/1.8 var(--mono); color: var(--muted); }
@@ -176,7 +176,7 @@
   @media (max-width: 760px) { .job { grid-template-columns: 1fr; gap: 16px; padding: 24px; } }
 
   /* projects */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; }
   .card {
     position: relative;
     display: flex; flex-direction: column;
@@ -204,7 +204,7 @@
 
   /* stack */
   .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-  .stack-col { border: 1px solid var(--line); border-radius: 12px; padding: 22px; background: var(--bg-2); }
+  .stack-col { position: relative; border: 1px solid var(--line); border-radius: 12px; padding: 22px; background: var(--bg-2); }
   .stack-col h4 { margin: 0 0 14px; font: 500 13px var(--mono); color: var(--accent); }
   .stack-col h4::before { content: "// "; color: var(--dim); }
   .stack-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; color: #c4cad3; }
@@ -213,7 +213,7 @@
   .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
   .about p { color: #c4cad3; margin: 0 0 18px; font-size: 17px; }
   .about p:last-child { margin-bottom: 0; }
-  .facts { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font: 14px var(--mono); }
+  .facts { position: relative; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font: 14px var(--mono); }
   .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
   .facts div:last-child { border-bottom: 0; }
   .facts dt { color: var(--dim); }
@@ -222,7 +222,7 @@
 
   /* contact */
   .contact {
-    position: relative; overflow: hidden; isolation: isolate;
+    position: relative; isolation: isolate;
     margin: 96px 0 0; padding: 56px 40px;
     border: 1px solid var(--line-2); border-radius: 16px;
     background: radial-gradient(ellipse 70% 120% at 0% 0%, rgba(242,181,68,.09), transparent 60%), var(--panel);
@@ -230,6 +230,27 @@
   .contact h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 14px; }
   .contact p { color: var(--muted); max-width: 520px; margin: 0 0 28px; font-size: 17px; }
   footer { padding: 40px 0 56px; color: var(--dim); font: 13px var(--mono); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  /* snow (seasonal: the last script on the page builds the elements) */
+  .snow, .snowcap, .snow-ground { pointer-events: none; opacity: 0; transition: opacity 1.2s var(--ease-out); }
+  .snowing .snow, .snowing .snowcap, .snowing .snow-ground { opacity: 1; }
+  .snow { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; }
+  .snow-back { z-index: -1; background: radial-gradient(ellipse 90% 75% at 50% -12%, rgba(120, 150, 210, .1), transparent 70%); }
+  .snow-front { z-index: 20; }
+  .snowcap { position: absolute; z-index: 1; }
+  .snow-ground { display: none; width: 100%; height: 260px; margin-top: -56px; }
+  .snowing .snow-ground { display: block; }
+  .snow-switch {
+    display: grid; place-items: center; width: 32px; height: 32px; margin: -6px -8px -6px -14px; padding: 0;
+    border: 0; border-radius: 8px; background: none; color: var(--dim); cursor: pointer; transition: color .15s;
+  }
+  .snow-switch svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  .snow-switch[aria-pressed="true"] { color: #cfdcf2; }
+  @media (hover: hover) and (pointer: fine) { .snow-switch:hover { color: #fff; } }
+  @media (max-width: 640px) { .snow-switch { width: 28px; margin: -6px -7px -6px -11px; } }
+  @media (max-width: 400px) { .nav ul:has(.snow-switch) { gap: 13px; } .nav ul:has(.snow-switch) a::before { content: none; } } /* make room for it */
+  @media (prefers-reduced-motion: reduce) { .snow, .snowcap, .snow-ground { transition: none; } }
+  @media print { .snow, .snowcap, .snow-ground { display: none !important; } }
 
   /* reveal */
   .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
@@ -554,10 +575,19 @@
       this.c.height = Math.round(h * dpr);
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       for (const p of this.dust) { p.x *= sx; p.y *= sy; }
-      const n = Math.round(clamp((w * h) / this.o.density, 12, 140) * (fineMQ.matches && w >= 700 ? 1 : 0.5));
+      const n = this.quiet ? 0 : Math.round(clamp((w * h) / this.o.density, 12, 140) * (fineMQ.matches && w >= 700 ? 1 : 0.5));
       while (this.dust.length < n) this.dust.push(this.mote());
       this.dust.length = n;
       this.sync();
+    }
+
+    // No dust while something else fills the air (see Snow).
+    hush(quiet) {
+      if (!!this.quiet === quiet) return;
+      this.quiet = quiet;
+      const { w, h } = this;
+      if (w) { this.w = 0; this.resize(w, h); }
+      if (reduceMQ.matches) this.still();
     }
 
     mote() {
@@ -886,7 +916,7 @@
 
   // Sample the glyphs only once JetBrains Mono is in, so they don't change shape later.
   const fonts = document.fonts;
-  Promise.race([
+  const ready = Promise.race([
     fonts ? Promise.all([fonts.load(`700 100px ${MONO}`), fonts.ready]) : null,
     new Promise((r) => setTimeout(r, 1500)),
   ]).catch(() => {}).then(() => {
@@ -939,6 +969,695 @@
     };
     setTimeout(next, 5000);
   }
+</script>
+
+<script>
+  // ---------- Snow ----------
+  // Seasonal: runs from 1 December to 6 January by the visitor's clock (?snow=on or ?snow=off overrides that).
+  // Three parts, sharing one wind:
+  //   back   far and mid-distance flakes on a WebGL canvas behind the content; the nearest of them can land
+  //   caps   snow lying on the headline, buttons and cards: a height per column, shaded pixel by pixel on a
+  //          small 2D canvas inside each element, so it scrolls with the page. The cursor brushes it off.
+  //   front  a few close, out-of-focus flakes and the brushed-off powder, on a WebGL canvas over the content
+  // Lengths are CSS pixels and speeds are per second, at the depth of the page itself (scale s = 1).
+  (() => {
+    const asked = new URLSearchParams(location.search).get('snow');
+    const today = new Date(), md = (today.getMonth() + 1) * 100 + today.getDate();
+    if (asked === 'off' || (asked !== 'on' && md > 106 && md < 1201)) return;
+
+    const root = document.documentElement;
+    const mix = (a, b, t) => a + (b - a) * t;
+    const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+    // ----- Flakes: one instanced quad each -----
+    const VERT = `#version 300 es
+      layout(location=0) in vec2 corner;
+      layout(location=1) in vec4 a; // x, y, radius, blur radius
+      layout(location=2) in vec4 b; // motion blur x, y, opacity, seed
+      uniform vec2 uView;
+      uniform vec4 uLamp;           // x, y, reach, strength
+      out vec2 vP; out float vLit;
+      flat out vec4 vS;             // radius, blur, half the motion blur, seed
+      flat out float vA;
+      void main() {
+        float len = length(b.xy), R = a.z + a.w + 1.0;
+        vec2 u = len > 0.01 ? b.xy / len : vec2(0.0, 1.0);
+        vP = corner * vec2(R + len * 0.5, R);
+        vec2 p = a.xy + u * vP.x + vec2(-u.y, u.x) * vP.y, d = a.xy - uLamp.xy;
+        vLit = uLamp.w * exp(-dot(d, d) / (uLamp.z * uLamp.z));
+        vS = vec4(a.z, a.w, len * 0.5, b.w); vA = b.z;
+        gl_Position = vec4(p.x / uView.x * 2.0 - 1.0, 1.0 - p.y / uView.y * 2.0, 0.0, 1.0);
+      }`;
+    const FRAG = `#version 300 es
+      precision highp float;
+      in vec2 vP; in float vLit;
+      flat in vec4 vS; flat in float vA;
+      out vec4 o;
+      void main() {
+        float r = vS.x, c = max(vS.y, 0.8), d = length(vec2(max(abs(vP.x) - vS.z, 0.0), vP.y));
+        // In focus, a flake is a ragged clump of crystals, not a disc.
+        float ang = atan(vP.y, vP.x), crisp = smoothstep(2.2, 0.6, c) * smoothstep(0.9, 1.8, r);
+        r *= 1.0 + crisp * (0.13 * sin(ang * 2.0 + vS.w * 6.3) + 0.09 * sin(ang * 5.0 - vS.w * 17.0));
+        // A disc blurred by a lens: flat out to |c - r|, gone at c + r.
+        float hi = c + r, k = 1.0 - smoothstep(abs(c - r) * 0.55, hi, d);
+        vec3 col = mix(vec3(0.86, 0.915, 1.0), vec3(1.0, 0.77, 0.44), min(vLit * 0.85, 0.9));
+        float al = min(k * vA * (1.0 + vLit * 1.5), 1.0);
+        o = vec4(col * al, al);
+      }`;
+
+    class Layer {
+      constructor(name) {
+        this.c = document.createElement('canvas');
+        this.c.className = `snow snow-${name}`;
+        this.c.setAttribute('aria-hidden', 'true');
+        const gl = this.gl = this.c.getContext('webgl2', { antialias: false, depth: false });
+        if (!gl) throw new Error('no webgl2');
+        const prog = gl.createProgram();
+        for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(prog, sh);
+        }
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'snow shader');
+        gl.useProgram(prog);
+        this.uView = gl.getUniformLocation(prog, 'uView');
+        this.uLamp = gl.getUniformLocation(prog, 'uLamp');
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        for (const i of [1, 2]) {
+          gl.enableVertexAttribArray(i);
+          gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, (i - 1) * 16);
+          gl.vertexAttribDivisor(i, 1);
+        }
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        this.data = new Float32Array(8 * 256);
+        this.n = 0;
+      }
+      resize(w, h, dpr) {
+        this.c.width = Math.round(w * dpr); this.c.height = Math.round(h * dpr);
+        this.gl.viewport(0, 0, this.c.width, this.c.height);
+        this.gl.uniform2f(this.uView, w, h);
+      }
+      add(x, y, r, blur, mx, my, alpha, seed) {
+        let i = this.n++ * 8;
+        if (i + 8 > this.data.length) { const more = new Float32Array(this.data.length * 2); more.set(this.data); this.data = more; }
+        const d = this.data;
+        d[i++] = x; d[i++] = y; d[i++] = r; d[i++] = blur; d[i++] = mx; d[i++] = my; d[i++] = alpha; d[i] = seed;
+      }
+      flush(lx, ly, reach, strength) {
+        const gl = this.gl;
+        gl.uniform4f(this.uLamp, lx, ly, reach, strength);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.bufferData(gl.ARRAY_BUFFER, this.data.subarray(0, this.n * 8), gl.DYNAMIC_DRAW);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.n);
+        this.n = 0;
+      }
+    }
+
+    let back, front;
+    try { back = new Layer('back'); front = new Layer('front'); } catch (e) { return; } // no WebGL 2, no snow
+
+    // ----- Noise shared by everything that lies still -----
+    // 1D: smooth value noise, 0-1. 2D: a 128px tile (two samples per pixel) of surface bumps, grain and glints.
+    const LAT = Float32Array.from({ length: 1024 }, Math.random);
+    const n1 = (x) => { const i = Math.floor(x), f = x - i; return mix(LAT[i & 1023], LAT[(i + 1) & 1023], f * f * (3 - 2 * f)); };
+    const hills = (x) => smooth(0.2, 0.8, n1(x / 130) * 0.55 + n1(x / 47 + 71) * 0.33 + n1(x / 19 + 143) * 0.12);
+    const T = 256, BX = new Float32Array(T * T), BY = new Float32Array(T * T), GRAIN = new Float32Array(T * T);
+    {
+      const bump = new Float32Array(T * T);
+      for (const [cell, amp] of [[32, 1.5], [16, 1], [8, 0.62], [4, 0.36]]) {
+        const m = T / cell, grid = Float32Array.from({ length: m * m }, Math.random);
+        for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) {
+          const gx = x / cell, gy = y / cell, ix = gx | 0, iy = gy | 0;
+          let fx = gx - ix, fy = gy - iy;
+          fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+          const jx = (ix + 1) % m, jy = (iy + 1) % m;
+          bump[y * T + x] += amp * mix(mix(grid[iy * m + ix], grid[iy * m + jx], fx), mix(grid[jy * m + ix], grid[jy * m + jx], fx), fy);
+        }
+      }
+      for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) {
+        const i = y * T + x;
+        BX[i] = bump[y * T + ((x + 1) & 255)] - bump[y * T + ((x + 255) & 255)];
+        BY[i] = bump[((y + 1) & 255) * T + x] - bump[((y + 255) & 255) * T + x];
+        GRAIN[i] = Math.random();
+      }
+    }
+    // Snow by moonlight: brightness to colour, from blue shadow to near white.
+    const RAMP = new Uint8ClampedArray(256 * 3);
+    for (let i = 0; i < 256; i++) {
+      const stops = [[0, 26, 33, 50], [0.35, 80, 95, 126], [0.65, 158, 173, 201], [0.86, 220, 229, 243], [1, 250, 252, 255]];
+      let k = 1; while (stops[k][0] < i / 255) k++;
+      const [p, q] = [stops[k - 1], stops[k]], t = (i / 255 - p[0]) / (q[0] - p[0]);
+      for (let j = 0; j < 3; j++) RAMP[i * 3 + j] = mix(p[j + 1], q[j + 1], t);
+    }
+    const MOON = [-0.46, 0.74, 0.49];
+
+    // The amber cloud in the hero doubles as a street lamp: it warms the snow around it.
+    const lamp = () => { const b = hero.box; return b ? { x: b.x + b.w / 2, y: b.y + b.h / 2 } : null; };
+
+    // ----- Snow lying on things -----
+    // base[i] is the top of the solid thing under column i, max[i] the most snow that column can hold, h[i] the
+    // snow on it now. (ox, oy) is where column 0 and height 0 sit inside the canvas.
+    const EDGE = 5, SHADOW = 6;
+    // Each surface keeps its own random shape, so laying the snow again (a late font, a resize) doesn't reshuffle it.
+    const shapes = new Map();
+    const shapeOf = (el, line = 0) => {
+      if (!shapes.has(el)) shapes.set(el, []);
+      const own = shapes.get(el);
+      return own[line] ??= Math.random() * 900;
+    };
+    class Cap {
+      constructor(el, host, step, base, max, over, born, shape) {
+        Object.assign(this, { el, step, base, max, over, n: base.length, w: (base.length - 1) * step, vis: false, r: null, born });
+        this.h = new Float32Array(this.n);
+        this.seed = shape | 0;
+        this.ox = EDGE;
+        this.oy = Math.ceil(Math.max(...max) * 1.3) + 5;
+        let low = 0;
+        for (let i = 0; i < this.n; i++) if (max[i] > 0) low = Math.max(low, base[i]);
+        this.cw = this.w + EDGE * 2; this.ch = this.oy + Math.ceil(low + over) + SHADOW + 1;
+        const c = this.c = document.createElement('canvas');
+        c.className = 'snowcap'; c.setAttribute('aria-hidden', 'true');
+        this.dpr = Math.min(devicePixelRatio || 1, 2);
+        c.width = Math.ceil(this.cw * this.dpr); c.height = Math.ceil(this.ch * this.dpr);
+        c.style.width = c.width / this.dpr + 'px'; c.style.height = c.height / this.dpr + 'px';
+        this.g = c.getContext('2d');
+        host.append(c);
+        this.at = performance.now();
+        this.d0 = Infinity; this.d1 = -Infinity; this.drift = 0;
+        const g0 = this.depth(this.at);
+        for (let i = 0; i < this.n; i++) this.h[i] = max[i] * g0;
+        this.touch(0, this.n - 1);
+      }
+      place(x, y) { this.c.style.left = x - this.ox + 'px'; this.c.style.top = y - this.oy + 'px'; }
+      // How deep it has got: a fair layer at first, then slowly up to full.
+      depth(now) { return reduceMQ.matches ? 0.92 : 1 - 0.38 * Math.exp(-(now - this.born) / 45000); }
+      touch(i, j) { this.d0 = Math.min(this.d0, i); this.d1 = Math.max(this.d1, j); }
+
+      // Settle towards the depth it should have by now, and let anything too steep slide.
+      settle(now) {
+        const dt = now - this.at;
+        if (dt < 90) return;
+        this.at = now;
+        const { h, max, base, n, step } = this, g = this.depth(now), k = 1 - Math.exp(-dt / 24000);
+        let most = 0;
+        for (let i = 0; i < n; i++) { const d = (max[i] * g - h[i]) * k; h[i] += d; if (d > most) most = d; }
+        const steep = 1.15 * step;
+        for (let i = 0; i < n - 1; i++) {
+          if (max[i] <= 0 || max[i + 1] <= 0) continue;
+          const d = (h[i] - base[i]) - (h[i + 1] - base[i + 1]), over = Math.abs(d) - steep;
+          if (over <= 0) continue;
+          const from = d > 0 ? i : i + 1, m = Math.min(over * 0.25, h[from] * 0.5);
+          h[from] -= m; h[d > 0 ? i + 1 : i] += m;
+          if (m > 0.04) this.touch(i, i + 1);
+        }
+        this.drift += most;
+        if (this.drift > 0.16) { this.drift = 0; this.touch(0, n - 1); }
+      }
+      // A flake lands: a small bump.
+      land(x, size) {
+        const i = Math.round(x / this.step), R = Math.ceil((size * 1.5) / this.step);
+        for (let j = Math.max(0, i - R); j <= Math.min(this.n - 1, i + R); j++) {
+          const u = (j - i) / (R + 0.5);
+          if (this.h[j] < this.max[j] * 1.25) this.h[j] += (1 - u * u) * size * 0.42 * Math.min(1, this.max[j] / 3);
+        }
+        this.touch(i - R, i + R);
+      }
+      // Take snow away around x; returns how much came off.
+      carve(x, R, amount) {
+        const i0 = Math.max(0, Math.floor((x - R) / this.step)), i1 = Math.min(this.n - 1, Math.ceil((x + R) / this.step));
+        let off = 0;
+        for (let i = i0; i <= i1; i++) {
+          const u = (i * this.step - x) / R, m = this.h[i] * amount * Math.max(0, 1 - u * u);
+          this.h[i] -= m; off += m * this.step;
+        }
+        if (off > 0) this.touch(i0, i1);
+        return off;
+      }
+
+      paint() {
+        if (this.d1 < this.d0) return;
+        const { h, base, n, step, dpr, ox, oy, seed, over } = this;
+        const X0 = Math.max(0, Math.floor(((this.d0 - 3) * step + ox) * dpr)), X1 = Math.min(this.c.width, Math.ceil(((this.d1 + 3) * step + ox) * dpr));
+        this.d0 = Infinity; this.d1 = -Infinity;
+        if (X1 <= X0) return;
+        const W = X1 - X0, H = this.c.height, img = this.g.createImageData(W, H), px = img.data;
+        const L = lamp(), r = L && this.el.getBoundingClientRect();
+        const lx = L ? L.x - r.left - scrollX - (this.dx || 0) : 0, ly = L ? L.y - r.top - scrollY - (this.dy || 0) : 0;
+        const at = (a, i) => a[clamp(i, 0, n - 1)];
+        for (let X = X0; X < X1; X++) {
+          const x = (X + 0.5) / dpr - ox, f = x / step, i = Math.floor(f), t1 = f - i;
+          if (i < 0 || i >= n - 1) continue;
+          // Letters have cliffs: there, take the nearer column rather than a point in mid-air.
+          const cliff = Math.abs(base[i + 1] - base[i]) > 1.2 * step + 0.3, u = cliff ? Math.round(t1) : t1;
+          const thick = mix(h[i], h[i + 1], u);
+          if (thick < 0.15) continue;
+          const b = mix(base[i], base[i + 1], u), s = 3 / step | 0 || 1;
+          const slope = clamp(((at(h, i + s) - at(base, i + s)) - (at(h, i - s) - at(base, i - s))) / (2 * s * step), -1.6, 1.6);
+          const thin = Math.min(1, thick * 0.28);
+          const crest = b - thick, top = crest + ((n1(x * 0.45 + seed) - 0.5) * 0.9 + (n1(x * 1.3 + seed) - 0.5) * 0.6) * thin;
+          const lump = n1(x / 9 + seed) * n1(x / 31 + seed * 3);
+          const bot = b + 0.4 + over * thin * (0.12 + 1.7 * lump), deep = bot - crest;
+          // Warmth from the lamp, by distance.
+          const dx = lx - x, dy = ly - b, near = L ? Math.exp(-(dx * dx + dy * dy) / 115000) : 0, dl = Math.hypot(dx, dy, 90);
+          const Y0 = Math.max(0, Math.floor((top + oy - 1) * dpr)), Y1 = Math.min(H, Math.ceil((bot + oy + SHADOW) * dpr));
+          for (let Y = Y0; Y < Y1; Y++) {
+            const y = (Y + 0.5) / dpr - oy, o = (Y * W + X - X0) * 4;
+            const cover = clamp((y - top) * dpr + 0.5, 0, 1) * clamp((bot - y) * dpr + 0.5, 0, 1);
+            // A soft shadow where it hangs over the edge.
+            const sh = y > bot - 0.5 ? 0.3 * Math.pow(clamp(1 - (y - bot) / SHADOW, 0, 1), 2) * Math.min(1, thick / 5) : 0;
+            if (cover <= 0) { if (sh > 0) { px[o] = 2; px[o + 1] = 4; px[o + 2] = 9; px[o + 3] = sh * 255; } continue; }
+            const t = clamp((y - crest) / deep, 0, 1), k = ((((y * 2) | 0) & 255) << 8) | (((x * 2 + seed) | 0) & 255);
+            // The layer is rounded: it faces up at the top and out towards us lower down.
+            const phi = Math.pow(t, 0.75) * 1.95;
+            let nx = -slope * (1 - t * 0.7) - BX[k] * 0.75, ny = Math.cos(phi) - BY[k] * 0.75, nz = Math.sin(phi) + 0.12;
+            const nl = 1 / Math.sqrt(nx * nx + ny * ny + nz * nz); nx *= nl; ny *= nl; nz *= nl;
+            // Light bleeds through snow, so shadows are soft.
+            let lit = (nx * MOON[0] + ny * MOON[1] + nz * MOON[2]) * 0.5 + 0.5;
+            lit = lit * lit * 0.98 + 0.1 * Math.exp(-Math.max(0, y - crest) / 1.6) - 0.2 * smooth(0.55, 1, t) + (GRAIN[k] - 0.5) * 0.05;
+            if (GRAIN[k] > 0.991 && lit > 0.45) lit += 0.3;
+            const c = clamp((lit * 255) | 0, 0, 255) * 3;
+            const warm = near > 0.01 ? near * Math.max(0, (nx * dx - ny * dy + nz * 90) / dl) : 0;
+            const al = cover * clamp(thick / 1.5 + (GRAIN[k] - 0.5) * 0.7, 0, 1);
+            px[o] = RAMP[c] + 150 * warm; px[o + 1] = RAMP[c + 1] + 84 * warm; px[o + 2] = RAMP[c + 2] - 55 * warm;
+            px[o + 3] = 255 * Math.max(al, sh);
+          }
+        }
+        this.g.putImageData(img, X0, 0);
+      }
+    }
+
+    // How much a flat run holds near its ends: rounded shoulders, like a real drift.
+    const shoulder = (d, reach) => { const t = clamp(d / reach, 0, 1); return Math.sqrt(1 - (1 - t) * (1 - t)); };
+
+    // Boxes: the top edge, following the rounded corners.
+    function boxCap(el, deep, over, born, host = el) {
+      const w = el.getBoundingClientRect().width, step = 2, n = Math.max(3, Math.round(w / step) + 1), off = shapeOf(el);
+      const R = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, el.offsetHeight / 2);
+      const base = new Float32Array(n), max = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = Math.min(i * step, w), e = Math.min(x, w - x), c = Math.max(0, R - e);
+        base[i] = R - Math.sqrt(Math.max(0, R * R - c * c));
+        max[i] = deep * shoulder(e - R * 0.22, deep * 1.7 + R * 0.4) * (0.42 + 0.66 * hills(x + off));
+        if (e < R * 0.22) max[i] = 0;
+      }
+      const cap = new Cap(el, host, step, base, max, over, born, off);
+      cap.place(-el.clientLeft, -el.clientTop);
+      return cap;
+    }
+
+    // Text: draw each line offscreen, find the top of the ink in every column, and let snow lie where it is flat enough.
+    function textCaps(el, host, born) {
+      const lines = new Map(), rg = document.createRange(), walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let node; (node = walk.nextNode());) {
+        const font = getComputedStyle(node.parentElement).font;
+        for (let i = 0; i < node.length; i++) {
+          rg.setStart(node, i); rg.setEnd(node, i + 1);
+          const r = rg.getBoundingClientRect(), ch = node.data[i];
+          if (!r.width || !ch.trim()) continue;
+          const key = Math.round(r.top / 8);
+          if (!lines.has(key)) lines.set(key, []);
+          lines.get(key).push({ ch, r, font });
+        }
+      }
+      const hr = host.getBoundingClientRect(), caps = [], K = 2;
+      for (const chars of lines.values()) {
+        const x0 = Math.floor(Math.min(...chars.map((c) => c.r.left))) - 4, x1 = Math.max(...chars.map((c) => c.r.right)) + 4;
+        const y0 = Math.min(...chars.map((c) => c.r.top)), tall = Math.max(...chars.map((c) => c.r.height)), n = Math.ceil(x1 - x0) + 1;
+        const oc = document.createElement('canvas'); oc.width = n * K; oc.height = Math.ceil(tall * K);
+        const g = oc.getContext('2d', { willReadFrequently: true });
+        g.scale(K, K); g.fillStyle = '#fff';
+        for (const { ch, r, font } of chars) {
+          g.font = font;
+          const m = g.measureText(ch), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
+          g.fillText(ch, r.left - x0, r.top - y0 + (up * r.height) / (up + down));
+        }
+        const ink = g.getImageData(0, 0, oc.width, oc.height).data;
+        const raw = new Float32Array(n).fill(NaN), base = new Float32Array(n), max = new Float32Array(n), off = shapeOf(el, caps.length);
+        for (let i = 0; i < n; i++) for (let y = 0; y < oc.height; y++)
+          if (ink[(y * oc.width + i * K) * 4 + 3] > 120) { raw[i] = y / K; break; }
+        const deep = tall * 0.085;
+        for (let i = 0; i < n;) { // each run without a gap, a jump or a steep side
+          if (isNaN(raw[i])) { i++; continue; }
+          let j = i;
+          while (j + 1 < n && Math.abs(raw[j + 1] - raw[j]) <= 1) j++;
+          const len = j - i + 1, d = Math.min(deep, len * 0.42);
+          for (let k = i; k <= j; k++) {
+            base[k] = (raw[Math.max(i, k - 1)] + raw[k] * 2 + raw[Math.min(j, k + 1)]) / 4;
+            if (len >= 5) max[k] = d * shoulder(Math.min(k - i, j - k) + 0.6, d * 1.25) * (0.62 + 0.5 * hills(k * 2 + off));
+          }
+          i = j + 1;
+        }
+        const cap = new Cap(host, host, 1, base, max, 0.9, born, off);
+        cap.text = true; cap.dx = x0 - hr.left; cap.dy = y0 - hr.top;
+        cap.place(cap.dx, cap.dy);
+        caps.push(cap);
+      }
+      return caps;
+    }
+
+    let caps = [], ground = null, laid = '';
+    const title = heroEl.querySelector('h1'), titleAt = () => [title.offsetTop, title.offsetWidth, title.offsetHeight].join();
+    const born = performance.now();
+    const seen = new IntersectionObserver((es) => { for (const e of es) for (const c of caps) if (c.el === e.target) c.vis = e.isIntersecting; }, { rootMargin: '360px' });
+    function layCaps() {
+      seen.disconnect();
+      laid = titleAt();
+      for (const c of caps) c.c.remove();
+      const all = (s) => [...document.querySelectorAll(s)];
+      caps = [
+        ...textCaps(title, heroEl, born),
+        ...all('.status').map((el) => boxCap(el, 6, 1.5, born)),
+        ...all('.btn').map((el) => boxCap(el, 9, 3, born)),
+        ...all('.stats, .facts').map((el) => boxCap(el, 18, 5, born, el.firstElementChild)), // :last-child rules there
+        ...all('.job, .contact').map((el) => boxCap(el, 24, 6, born)),
+        ...all('.card, .stack-col').map((el) => boxCap(el, 14.5, 5, born)),
+      ];
+      for (const el of new Set(caps.map((c) => c.el))) seen.observe(el);
+    }
+
+    // ----- The ground: a snowfield at the foot of the page, with a few firs and one lit window -----
+    const n2 = (x, y) => {
+      const i = Math.floor(x), j = Math.floor(y), at = (a, b) => LAT[(LAT[a & 1023] * 1024 + b) & 1023];
+      let u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
+      return mix(mix(at(i, j), at(i + 1, j), u), mix(at(i, j + 1), at(i + 1, j + 1), u), v);
+    };
+    // One fir, light from the upper left: tiers of drooping boughs, each with snow on top. (x, y) is its foot.
+    function fir(g, x, y, tall, haze) {
+      const rows = Math.round(tall / 5.5), dark = `rgb(${mix(13, 27, haze)}, ${mix(18, 35, haze)}, ${mix(26, 52, haze)})`;
+      g.fillStyle = dark; g.fillRect(x - tall * 0.018, y - tall * 0.12, tall * 0.036, tall * 0.14);
+      for (let i = rows; i >= 0; i--) {
+        const p = i / rows, cy = y - tall * (0.98 - p * 0.86), half = tall * (0.025 + 0.2 * Math.pow(p, 0.9)) * rand(0.82, 1.12), drop = tall * (0.05 + 0.06 * p);
+        for (const side of [-1, 1]) {
+          const reach = half * rand(0.85, 1.1) * side;
+          g.fillStyle = dark; g.beginPath(); g.moveTo(x, cy - drop * 0.9);
+          g.quadraticCurveTo(x + reach * 0.45, cy - drop * 0.1, x + reach, cy + drop * 0.75);
+          g.quadraticCurveTo(x + reach * 0.5, cy + drop * 0.75, x, cy + drop * 1.1); g.fill();
+          const v = (side < 0 ? 1 : 0.55) * mix(1, 0.6, haze); // snow along the top of the bough
+          g.fillStyle = `rgba(${150 * v}, ${168 * v}, ${200 * v}, ${rand(0.6, 0.95)})`; g.beginPath(); g.moveTo(x + reach * 0.08, cy - drop * 0.75);
+          g.quadraticCurveTo(x + reach * 0.5, cy - drop * 0.1, x + reach * 0.97, cy + drop * 0.72);
+          g.quadraticCurveTo(x + reach * 0.52, cy + drop * 0.32, x + reach * 0.1, cy - drop * 0.25); g.fill();
+        }
+      }
+    }
+    // It is a lot of pixels, so it is worked out in slices of a few milliseconds and shown when finished.
+    async function layGround() {
+      if (!ground) {
+        ground = document.createElement('canvas');
+        ground.className = 'snow-ground'; ground.setAttribute('aria-hidden', 'true');
+        document.body.append(ground);
+        ground.off = [0, 1, 2].map(() => Math.random() * 900);
+      }
+      const w = root.clientWidth, tall = 260, q = Math.min(devicePixelRatio || 1, 2);
+      if (ground.w === w && ground.q === q) return;
+      Object.assign(ground, { w, q });
+      const sheet = document.createElement('canvas'), cols = sheet.width = Math.round(w * q);
+      sheet.height = tall * q;
+      const g = sheet.getContext('2d', { willReadFrequently: true }), stale = () => ground.w !== w || ground.q !== q;
+      let since = performance.now();
+      const breathe = async () => {
+        if (performance.now() - since < 7) return;
+        await new Promise((r) => setTimeout(r));
+        since = performance.now();
+      };
+      // Far to near: resting height, size of the swells, their width, brightness, and how fine the surface looks.
+      const rows = [[104, 30, 430, 0.5, 0.5], [142, 40, 330, 0.68, 0.75], [186, 50, 420, 0.9, 1.15]];
+      const crest = (j, x) => { const [y, a, l] = rows[j], o = ground.off[j]; return y + a * (n1(x / l + o) * 0.76 + n1(x / (l * 0.37) + o * 2) * 0.24 - 0.5) * 1.5; };
+      const hut = w * (w < 700 ? 0.7 : 0.735), glow = { x: hut - 1, y: crest(1, hut) + 2 };
+      const field = async (j) => {
+        const img = g.createImageData(cols, sheet.height), px = img.data, [, , , light, fine] = rows[j];
+        for (let X = 0; X < cols; X++) {
+          if (!(X & 15)) { await breathe(); if (stale()) return; }
+          const x = (X + 0.5) / q, y0 = crest(j, x) + (n1(x * 0.6 + j * 90) - 0.5) * 0.8, tilt = (crest(j, x - 4) - crest(j, x + 4)) / 8;
+          for (let Y = Math.max(0, Math.floor((y0 - 1) * q)); Y < sheet.height; Y++) {
+            const y = (Y + 0.5) / q, d = Math.max(0, y - y0), k = ((((y * 2) | 0) & 255) << 8) | (((x * 2) | 0) & 255), o = (Y * cols + X) * 4;
+            // Ripples lie across the wind and open out towards us; their slopes catch or lose the moon.
+            const far = 7 + d * 0.3, u = x / (58 * fine) + d * 0.012, v = (d / far) * 1.5 + j * 40;
+            const a = n2(u, v), sx = (n2(u + 0.12, v) - a) * 2.6 + tilt * 1.7, sy = (n2(u, v + 0.16) - a) * 2.2;
+            const nx = -sx - BX[k] * 0.16 * fine, ny = 1, nz = 0.45 + sy + BY[k] * 0.16 * fine;
+            let lit = (nx * MOON[0] + ny * MOON[1] + nz * MOON[2]) / Math.hypot(nx, ny, nz) * 0.5 + 0.5;
+            lit = (lit * lit * 0.8 + 0.14 * Math.exp(-d / 4)) * light * mix(1, 0.5, smooth(0, 105, d)) + (GRAIN[k] - 0.5) * 0.02;
+            if (j === 2 && Math.random() < 0.0009) lit += 0.35;
+            const c = clamp((lit * 255) | 0, 0, 255) * 3;
+            // The window's light on the snow in front of it.
+            const gx = (x - glow.x) / 74, gy = (y - glow.y - 9) / 21, warm = j ? Math.exp(-(gx * gx + gy * gy)) * (j === 1 ? 0.75 : 0.3) : 0;
+            px[o] = RAMP[c] + 165 * warm; px[o + 1] = RAMP[c + 1] + 82 * warm; px[o + 2] = RAMP[c + 2] - 18 * warm;
+            px[o + 3] = 255 * clamp((y - y0) * q + 0.5, 0, 1);
+          }
+        }
+        const tmp = document.createElement('canvas'); tmp.width = cols; tmp.height = sheet.height;
+        tmp.getContext('2d', { willReadFrequently: true }).putImageData(img, 0, 0);
+        await breathe();
+        g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(tmp, 0, 0); g.setTransform(q, 0, 0, q, 0, 0);
+      };
+      const wood = (j, from, to, n, lo, hi, haze) => {
+        const spots = Array.from({ length: n }, () => mix(from, to, Math.random()) * w).map((x) => [x, crest(j, x) + rand(2, 7)]).sort((a, b) => a[1] - b[1]);
+        for (const [x, y] of spots) if (Math.abs(x - hut) > 26 || j === 0) fir(g, x, y, rand(lo, hi), haze);
+      };
+      const many = clamp(w / 1440, 0.4, 1.6);
+      await field(0);
+      wood(0, 0.02, 0.36, Math.round(15 * many), 26, 52, 1); wood(0, 0.6, 0.98, Math.round(17 * many), 26, 54, 1);
+      await field(1);
+      wood(1, 0.03, 0.2, Math.round(6 * many), 54, 92, 0.35); wood(1, 0.8, 0.95, Math.round(6 * many), 58, 96, 0.35);
+      { // The hut: a dark wall, a thick white roof, one warm window.
+        const x = hut, y = crest(1, hut) + 4;
+        g.fillStyle = '#141a26'; g.fillRect(x - 14, y - 13, 28, 15);
+        g.fillStyle = '#39445c'; g.fillRect(x + 7, y - 26, 4, 9);
+        g.fillStyle = '#a9b9d6'; g.beginPath(); g.moveTo(x - 19, y - 10); g.quadraticCurveTo(x - 9, y - 21, x, y - 26); g.quadraticCurveTo(x + 9, y - 21, x + 19, y - 10);
+        g.quadraticCurveTo(x + 10, y - 13, x, y - 20); g.quadraticCurveTo(x - 10, y - 13, x - 19, y - 10); g.fill();
+        g.fillStyle = '#e8eefb'; g.beginPath(); g.moveTo(x - 19, y - 10.5); g.quadraticCurveTo(x - 9, y - 21.5, x, y - 26.5); g.lineTo(x, y - 23.5); g.quadraticCurveTo(x - 9, y - 18, x - 19, y - 10.5); g.fill();
+        g.fillStyle = '#e8eefb'; g.fillRect(x + 6.4, y - 27.4, 5.2, 1.8);
+        const halo = g.createRadialGradient(x - 1, y - 6, 0, x - 1, y - 6, 60);
+        halo.addColorStop(0, 'rgba(255,186,92,.5)'); halo.addColorStop(0.14, 'rgba(255,170,70,.2)'); halo.addColorStop(0.45, 'rgba(242,160,60,.06)'); halo.addColorStop(1, 'rgba(242,160,60,0)');
+        g.fillStyle = halo; g.fillRect(x - 62, y - 67, 124, 124);
+        g.fillStyle = '#ffd694'; g.fillRect(x - 4.5, y - 9.5, 7, 6.5);
+        g.fillStyle = '#6b4518'; g.fillRect(x - 1.35, y - 9.5, 0.7, 6.5); g.fillRect(x - 4.5, y - 6.6, 7, 0.7);
+      }
+      await field(2);
+      if (stale()) return; // resized meanwhile: a newer run is on its way
+      ground.width = cols; ground.height = sheet.height;
+      ground.getContext('2d').drawImage(sheet, 0, 0);
+    }
+
+    // ----- Falling snow -----
+    let W = 0, H = 0, flakes = [], close = [], powder = [], lastScroll = scrollY, quality = 1;
+    const gust = { x: 0, y: 0, vx: 0, vy: 0, t: 0, on: false }; // the cursor, as wind
+
+    // s is the scale at the flake's depth: 1 on the page, smaller beyond it, larger in front. Size, speed,
+    // parallax and focus all follow from it.
+    function flake(kind) {
+      const s = kind === 'land' ? 1 : kind === 'close' ? 1.5 + 3 * Math.pow(Math.random(), 1.7) : 0.16 + 0.8 * Math.pow(Math.random(), 1.9);
+      const u = Math.random(), r = (0.95 + 1.45 * u * u) * s;
+      const blur = s > 1 ? 3 * (s - 1) : 0.4 + 0.75 * (1 - s);
+      const alpha = s > 1 ? 0.36 * Math.min(1, Math.pow(r / blur, 1.4)) : Math.min(1, r / blur) * mix(0.38, 0.86, s);
+      return {
+        kind, s, r, blur, alpha, x: rand(-60, W + 60), y: rand(-60, H + 60), vx: 0, vy: 60 * s,
+        fall: rand(48, 74) + 26 * u, sway: rand(5, 20), ph: rand(0, TAU), f: rand(0.7, 1.7), seed: Math.random(),
+      };
+    }
+    function populate() {
+      const k = clamp((W * H) / 1.3e6, 0.34, 1.7) * quality;
+      const fill = (list, kinds) => {
+        for (const [kind, n] of kinds) {
+          const have = list.filter((p) => p.kind === kind);
+          for (let i = have.length; i < Math.round(n * k); i++) list.push(flake(kind));
+          for (const p of have.slice(Math.round(n * k))) list.splice(list.indexOf(p), 1);
+        }
+      };
+      fill(flakes, [['far', 860], ['land', 105]]);
+      fill(close, [['close', 24]]);
+    }
+
+    // A breeze that swells and drops, and eddies that differ from place to place.
+    const breeze = (t) => 13 + 17 * Math.sin(t * 0.13 + 1) + 12 * Math.sin(t * 0.31 + 4) + 7 * Math.sin(t * 0.83);
+
+    function move(p, dt, t, wind, dy) {
+      const wx = p.x / p.s, wy = p.y / p.s;
+      const ex = Math.sin(wy * 0.011 + t * 0.35) * 11 + Math.sin(wx * 0.007 - wy * 0.019 + t * 0.6) * 8;
+      const ey = Math.sin(wx * 0.012 - t * 0.3) * 9 + Math.cos(wx * 0.021 + wy * 0.008 + t * 0.5) * 6;
+      const tx = (wind + ex + p.sway * Math.sin(p.ph + p.f * t)) * p.s;
+      const ty = (p.fall + ey + p.sway * 0.35 * Math.cos(p.ph * 2 + p.f * 1.7 * t)) * p.s;
+      const k = 1 - Math.exp(-dt * 2.6); // air drag: how quickly it gives in to the wind
+      p.vx += (tx - p.vx) * k; p.vy += (ty - p.vy) * k;
+      if (gust.on) {
+        const gx = p.x - gust.x, gy = p.y - gust.y, d2 = gx * gx + gy * gy;
+        if (d2 < 25600) {
+          const q = 1 - Math.sqrt(d2) / 160, f = q * q * Math.min(1, dt * 11) * Math.min(1.3, 0.35 + p.s * 0.65);
+          p.vx += (gust.vx * 0.55 - p.vx * 0.2) * f; p.vy += (gust.vy * 0.55 - p.vy * 0.2) * f;
+        }
+      }
+      p.x += p.vx * dt; p.y += p.vy * dt - dy * p.s;
+      const m = 30 + p.r + p.blur, span = H + 2 * m;
+      if (p.y > H + m) { p.y = -m - ((p.y - H - m) % span); p.x = rand(-60, W + 60); }
+      else if (p.y < -2 * m) { p.y = H + m - ((-2 * m - p.y) % span); p.x = rand(-60, W + 60); }
+      if (p.x < -m) p.x += W + 2 * m; else if (p.x > W + m) p.x -= W + 2 * m;
+    }
+
+    function puff(x, y, n, vx, vy, spread) {
+      for (let i = 0; i < n && powder.length < 420; i++) {
+        const a = rand(0, TAU), v = Math.random() * spread;
+        powder.push({ x: x + rand(-7, 7), y: y + rand(-4, 3), vx: vx * rand(0.3, 1) + Math.cos(a) * v, vy: vy * rand(0.3, 1) + Math.sin(a) * v - spread * 0.35,
+          r: 0.5 + 1.5 * Math.pow(Math.random(), 2.2), age: 0, life: rand(0.7, 2.1), seed: Math.random(), fall: rand(70, 150) });
+      }
+    }
+
+    function step(dt, t) {
+      const sy = scrollY, dy = sy - lastScroll, wind = breeze(t);
+      lastScroll = sy;
+      const live = caps.filter((c) => c.vis);
+      for (const c of live) c.r = c.el.getBoundingClientRect();
+      if (gust.on) {
+        const f = Math.exp(-dt * 5);
+        gust.vx *= f; gust.vy *= f;
+        if (Math.abs(gust.vx) + Math.abs(gust.vy) < 12) gust.on = false;
+      }
+      for (const p of flakes) {
+        const was = p.y;
+        move(p, dt, t, wind, dy);
+        if (p.kind !== 'land') continue;
+        for (const c of live) {
+          const x = p.x - c.r.left - (c.dx || 0);
+          if (x < 0 || x > c.w) continue;
+          const i = Math.round(x / c.step);
+          if (c.max[i] < 0.4) continue;
+          const y = c.r.top + (c.dy || 0) + c.base[i] - c.h[i];
+          if (p.y >= y && was - dy < y + 4) { c.land(x, p.r); p.y = -rand(20, 120); p.x = rand(-60, W + 60); break; }
+        }
+      }
+      for (const p of close) move(p, dt, t, wind, dy);
+      const drag = Math.exp(-dt * 3.4);
+      for (let i = powder.length - 1; i >= 0; i--) {
+        const p = powder[i];
+        if ((p.age += dt) > p.life) { powder[i] = powder[powder.length - 1]; powder.pop(); continue; }
+        p.vx = wind + (p.vx - wind) * drag; p.vy = p.fall + (p.vy - p.fall) * drag;
+        p.x += p.vx * dt; p.y += p.vy * dt - dy;
+      }
+    }
+
+    const SHUTTER = 0.024; // seconds of motion blur
+    function draw(t) {
+      const L = lamp(), lx = L ? L.x - scrollX : 0, ly = L ? L.y - scrollY : 0, on = L && !reduceMQ.matches ? 1 : 0;
+      for (const [list, layer, open] of [[flakes, back, SHUTTER], [close, front, SHUTTER * 0.4]])
+        for (const p of list)
+          layer.add(p.x, p.y, p.r, p.blur, p.vx * open, p.vy * open, p.alpha * (0.82 + 0.18 * Math.sin(p.ph + t * p.f * 1.9)), p.seed);
+      for (const p of powder) front.add(p.x, p.y, p.r, 0.5, p.vx * SHUTTER, p.vy * SHUTTER, 0.75 * Math.min(1, (1 - p.age / p.life) * 1.5), p.seed);
+      back.flush(lx, ly, 235, on); front.flush(lx, ly, 235, on * 0.7);
+    }
+
+    // ----- Running it -----
+    let on = true, running = false, raf = 0, last = 0, slow = 0;
+    try { on = asked === 'on' || localStorage.getItem('snow') !== 'off'; } catch (e) { /* storage blocked: stay on */ }
+
+    function loop(now) {
+      if (!running) return;
+      raf = requestAnimationFrame(loop);
+      const ms = now - last, dt = clamp(ms / 1000, 0, 0.05), t = now / 1000;
+      last = now;
+      step(dt, t);
+      const start = performance.now();
+      for (const c of caps) if (c.vis) { c.settle(now); if (performance.now() - start < 5) c.paint(); }
+      draw(t);
+      // On a machine that can't keep up, thin the snow out rather than stutter.
+      slow = ms > 26 && ms < 200 ? slow + 1 : Math.max(0, slow - 0.5);
+      if (slow > 100 && quality > 0.3) { quality *= 0.6; slow = 0; populate(); }
+    }
+    function sync() {
+      const go = on && W > 0 && !reduceMQ.matches;
+      if (go && !running) { populate(); running = true; last = performance.now(); lastScroll = scrollY; raf = requestAnimationFrame(loop); }
+      else if (!go && running) { running = false; cancelAnimationFrame(raf); }
+      if (on && W && reduceMQ.matches) { powder.length = 0; close.length = 0; for (const c of caps) { c.touch(0, c.n - 1); c.paint(); } draw(0); }
+    }
+    function layout() {
+      const w = back.c.clientWidth, h = back.c.clientHeight, dpr = Math.min(devicePixelRatio || 1, w * h > 2.4e6 ? 1.5 : 2);
+      if (w !== W || h !== H || dpr !== layout.dpr) {
+        const fx = W ? w / W : 1, fy = H ? h / H : 1;
+        for (const p of [...flakes, ...close]) { p.x *= fx; p.y *= fy; }
+        W = w; H = h; layout.dpr = dpr;
+        back.resize(w, h, dpr); front.resize(w, h, dpr);
+        populate();
+      }
+      layCaps(); layGround(); sync();
+    }
+
+    // Sweep the cursor through lying snow and it comes off; move it through the air and flakes swirl after it.
+    let prev = null;
+    addEventListener('pointermove', (e) => {
+      if (!running || e.pointerType === 'touch') return;
+      const now = performance.now(), x = e.clientX, y = e.clientY;
+      if (prev && now - prev.t < 120) {
+        const dt = Math.max(8, now - prev.t) / 1000, vx = clamp((x - prev.x) / dt, -1500, 1500), vy = clamp((y - prev.y) / dt, -1500, 1500);
+        Object.assign(gust, { x, y, vx: mix(gust.vx, vx, 0.4), vy: mix(gust.vy, vy, 0.4), on: true });
+        const n = Math.ceil(Math.hypot(x - prev.x, y - prev.y) / 7);
+        for (const c of caps) {
+          if (!c.vis || !c.r) continue;
+          for (let i = 1; i <= n; i++) {
+            const px = mix(prev.x, x, i / n), py = mix(prev.y, y, i / n), rx = px - c.r.left - (c.dx || 0), ry = py - c.r.top - (c.dy || 0);
+            if (rx < -10 || rx > c.w + 10) continue;
+            const j = clamp(Math.round(rx / c.step), 0, c.n - 1);
+            if (ry < c.base[j] - c.h[j] - 9 || ry > c.base[j] + 9) continue;
+            const off = c.carve(rx, 15, 0.6);
+            if (off > 1.5) puff(px, c.r.top + (c.dy || 0) + c.base[j] - c.h[j] * 0.5, Math.min(8, 1 + off / 10), vx * 0.32, vy * 0.22, 80);
+          }
+        }
+      }
+      prev = { x, y, t: now };
+    }, { passive: true });
+
+    // A press sends a puff through the air, and shakes the snow off a button.
+    addEventListener('pointerdown', (e) => {
+      if (!running || e.target.closest('header')) return;
+      const x = e.clientX, y = e.clientY, btn = e.target.closest('.btn');
+      for (const p of [...flakes, ...close]) {
+        const dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1;
+        if (d < 230) { const f = (1 - d / 230) ** 2 * 330 * Math.min(1.4, p.s + 0.2) / d; p.vx += dx * f; p.vy += dy * f; }
+      }
+      for (const c of caps) if (c.vis && c.r && c.el === btn)
+        for (let i = 6; i < c.w; i += 9) if (c.carve(i, 9, 0.75) > 2) puff(c.r.left + i, c.r.top - 3, 4, 0, -30, 95);
+    }, { passive: true });
+
+    // The switch in the nav.
+    const li = document.createElement('li');
+    li.innerHTML = '<button type="button" class="snow-switch" aria-label="Snow" title="Snow on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.6l3 2.7 3-2.7M9 20.4l3-2.7 3 2.7M3.2 10.6l3.9-1.3-.9-4M20.8 13.4l-3.9 1.3.9 4M3.2 13.4l3.9 1.3-.9 4M20.8 10.6l-3.9-1.3.9-4"/></svg></button>';
+    const button = li.firstElementChild;
+    const show = () => {
+      root.classList.toggle('snowing', on);
+      button.setAttribute('aria-pressed', on);
+      hero.hush(on);
+      sync();
+    };
+    button.addEventListener('click', () => {
+      on = !on;
+      try { localStorage.setItem('snow', on ? 'on' : 'off'); } catch (e) { /* not remembered, still works */ }
+      show();
+    });
+    document.querySelector('.nav ul').append(li);
+
+    for (const l of [back, front]) l.c.addEventListener('webglcontextlost', () => { on = false; show(); li.remove(); });
+    document.querySelector('.fx-hero').after(back.c);
+    document.body.append(front.c);
+    reduceMQ.addEventListener('change', () => { layout(); });
+
+    // Wait for the fonts, as the glyph does: the headline's snow follows the shape of its letters.
+    ready.then(() => {
+      layout();
+      show();
+      let timer = 0;
+      const again = () => { clearTimeout(timer); timer = setTimeout(layout, 180); };
+      // On a phone the height changes whenever the address bar slides away; only the width matters there.
+      let size = innerWidth;
+      addEventListener('resize', () => { if (innerWidth !== size || fineMQ.matches) { size = innerWidth; again(); } });
+      // When the headline's letters change or move (a late font, a new line break), its snow no longer fits:
+      // take it off at once, and lay it again on the new shapes.
+      const moved = () => { for (const c of caps) if (c.text) c.c.style.visibility = 'hidden'; again(); };
+      if (document.fonts) document.fonts.addEventListener('loadingdone', moved);
+      const ro = new ResizeObserver(() => { if (titleAt() !== laid) moved(); });
+      ro.observe(title); ro.observe(heroEl);
+    });
+  })();
 </script>
 </body>
 </html>
